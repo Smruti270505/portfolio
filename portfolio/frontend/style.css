@@ -1,0 +1,68 @@
+:root{--ink:#14163f;--sea:#5fe3d0;--rose:#ff7ab6;--sun:#ffc857;--white:#f6f7ff;--soft:#d3d6f5}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{background:var(--ink);color:var(--white);font:400 17px/1.6 Figtree,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:'Bricolage Grotesque',Figtree,sans-serif;line-height:1.05}
+h2{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:24px}
+a{color:inherit} main section{max-width:1060px;margin:0 auto;padding:72px 20px}
+.glass{background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.04));backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -12px 28px rgba(255,255,255,.06),0 20px 50px rgba(5,6,30,.35);border-radius:28px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.sky{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.sky i{position:absolute;width:52vmax;height:52vmax;border-radius:50%;filter:blur(30px);opacity:.75;animation:drift 24s ease-in-out infinite alternate}
+.sky i:nth-child(1){background:radial-gradient(circle,#4b5dff,transparent 68%);left:-15vmax;top:-15vmax}
+.sky i:nth-child(2){background:radial-gradient(circle,var(--rose),transparent 65%);right:-18vmax;top:5vh;animation-delay:-8s}
+.sky i:nth-child(3){background:radial-gradient(circle,#18b8a6,transparent 65%);left:10vw;bottom:-25vmax;animation-delay:-15s}
+.sky i:nth-child(4){background:radial-gradient(circle,#e99a2e,transparent 62%);width:30vmax;height:30vmax;left:55vw;top:55vh;animation-delay:-4s}
+@keyframes drift{to{transform:translate(12vw,9vh) scale(1.18)}}
+nav{position:sticky;top:12px;z-index:5;width:max-content;max-width:calc(100% - 24px);margin:12px auto 0;display:flex;gap:2px;padding:6px;border-radius:99px!important;overflow-x:auto}
+nav a{text-decoration:none;padding:8px 15px;border-radius:99px;font-weight:500;font-size:15px;white-space:nowrap}
+nav a:hover,nav a.on{background:rgba(255,255,255,.22)}
+@media(max-width:480px){nav a{padding:7px 8px;font-size:13px}}
+#home{min-height:82vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.stage{position:relative;width:100%;padding:56px 0;touch-action:pan-y}
+.title{font:800 clamp(3.2rem,12vw,8.5rem)/.95 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em;overflow-wrap:anywhere}
+.lens{position:absolute;left:0;top:0;width:clamp(96px,26vw,170px);aspect-ratio:1;border-radius:50%;overflow:hidden;cursor:grab;touch-action:none;background:#262a6c;box-shadow:inset 0 0 22px 6px rgba(255,255,255,.45),inset 12px 0 24px rgba(95,227,208,.6),inset -12px 0 24px rgba(255,122,182,.6),0 24px 40px rgba(5,6,30,.45)}
+.lens:active{cursor:grabbing}
+.lens .title{position:absolute;transform-origin:0 0;color:var(--sun);text-shadow:-3px 0 var(--sea),3px 0 var(--rose);pointer-events:none}
+.lens::after{content:"";position:absolute;left:18%;top:10%;width:34%;height:18%;border-radius:50%;background:rgba(255,255,255,.65);filter:blur(5px);transform:rotate(-28deg)}
+#home p{max-width:52ch;color:var(--soft);font-size:1.15rem}
+.actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:28px}
+.btn{font:700 16px Figtree,sans-serif;color:var(--white);padding:13px 24px;border-radius:99px;text-decoration:none;cursor:pointer}
+.btn.solid{background:var(--white);color:var(--ink);border:0}
+.note{font-size:13px;color:var(--soft);margin-top:20px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filters button{font:500 15px Figtree,sans-serif;color:var(--white);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:8px 18px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--white);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.card{grid-column:span 2;position:relative;text-align:left;color:inherit;font:inherit;padding:14px;cursor:pointer;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s}
+.card:nth-child(-n+2){grid-column:span 3}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(220px circle at var(--x,-300px) var(--y,-300px),rgba(255,255,255,.22),transparent 70%)}
+.art{display:block;height:130px;border-radius:18px;margin-bottom:14px}
+.card:nth-child(-n+2) .art{height:200px}
+.card h3{font-size:1.45rem;margin:0 6px 6px}
+.card span.d{display:block;margin:0 6px 8px;color:var(--soft)}
+@media(max-width:760px){.card,.card:nth-child(-n+2){grid-column:span 6}}
+dialog{margin:auto;width:min(520px,calc(100% - 32px));padding:28px;color:var(--white);background:rgba(30,33,90,.82)!important}
+dialog::backdrop{background:rgba(10,11,40,.55);backdrop-filter:blur(6px)}
+dialog h3{font-size:2rem;margin-bottom:10px}
+.line{list-style:none;padding:0;position:relative;display:grid;gap:16px}
+.line::before{content:"";position:absolute;left:9px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--sea),var(--rose),var(--sun))}
+.line li{position:relative;padding-left:40px}
+.line li::before{content:"";position:absolute;left:1px;top:22px;width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.35);border:2px solid var(--white)}
+.line div{padding:18px 24px;display:flex;gap:24px;flex-wrap:wrap;align-items:baseline}
+.line time{font:800 1.5rem 'Bricolage Grotesque',sans-serif;color:var(--sun)}
+.line h3{font-size:1.25rem} .line p{color:var(--soft)}
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
+.about>div{padding:28px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start}
+.chips span{padding:8px 16px;border-radius:99px;background:rgba(255,255,255,.12);box-shadow:inset 0 1px 1px rgba(255,255,255,.5)}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
+.contact{padding:40px 28px;text-align:center}
+.contact .email{font-size:clamp(1.2rem,4vw,2rem);font-weight:700;overflow-wrap:anywhere}
+.form{display:grid;gap:12px;max-width:520px;margin:0 auto 28px;text-align:left}
+.form input,.form textarea{font:inherit;color:var(--white);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);border-radius:16px;padding:12px 16px;width:100%}
+.form ::placeholder{color:var(--soft)}
+.form .trap{position:absolute;left:-9999px}
+.form .note{margin:0;text-align:center}
+
